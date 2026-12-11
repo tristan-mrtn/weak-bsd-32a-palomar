@@ -1,0 +1,98 @@
+name: Verification
+
+# Adapted from erdos-372's verification workflow.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The repository is private: Actions minutes are metered. A newer push cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lean:
+    name: Lean (build, axioms, statement, kernel replay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # elan installs the toolchain named in lean-toolchain on the first `lake` call.
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # Mathlib and the other dependencies, with their downloaded build cache.
+      - name: Cache .lake/packages
+        uses: actions/cache@v6
+        with:
+          path: .lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+
+      - name: Get the Mathlib build cache
+        run: lake exe cache get
+
+      - name: Build
+        run: lake build
+
+      - name: No sorry and no added axiom in the finished theorems; main statement unchanged
+        run: bash scripts/check_axioms.sh
+
+      - name: Every declaration replayed in the Lean kernel (leanchecker)
+        run: bash scripts/replay_kernel.sh
+
+      # On failure in a PR, the Lean errors are copied into a comment of the PR.
+      - name: On failure, copy the Lean errors into a comment of the PR
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          {
+            echo "### Lean verification failed (commit ${SHA:0:7})"
+            echo
+            echo '```'
+            (lake build 2>&1 || true) | grep -v -E '^(✔|info:|trace:)' | tail -n 150
+            echo '--- axioms ---'
+            (bash scripts/check_axioms.sh 2>&1 || true) | tail -n 40
+            echo '--- kernel replay ---'
+            (bash scripts/replay_kernel.sh 2>&1 || true) | tail -n 20
+            echo '```'
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+
+  numerical:
+    name: Numerical checks (quick)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check_kernels.py
+      - run: python3 scripts/check_twist_central_value.py --quick
+      - run: pip install mpmath sympy && python3 scripts/check_A_2adic.py
+      - run: python3 scripts/check_A_2adic_proof.py
+      # To add with the descent: python3 scripts/check_descent.py --quick
+
+  palomar-preflight:
+    name: Palomar mechanical preflight
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: weakbsd32apre1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path": "comparator.json", "authorization_relationship": "I am a responsible author or maintainer"}'

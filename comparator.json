@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WeakBSD32a.weak_bsd_32a"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,68 @@
+version: "0.4"
+
+project:
+  name: "weak-bsd-32a"
+  description: "Weak Birch–Swinnerton-Dyer for y² = x³ − p²x with p ≡ 3 (mod 8), in Lean 4 and Mathlib: for infinitely many primes p, the curve E_p has an entire L-function agreeing with Mathlib's LSeries on Re s > 3/2, L(E_p, 1) ≠ 0, and E_p(ℚ) is finite."
+  authors:
+    - "Tristan Martin (GitHub: tristan-mrtn)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tristan Martin (GitHub: tristan-mrtn)"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G05", "11G40", "11F67"]
+
+sources:
+  - citation: "M. J. Razar, The non-vanishing of L(1) for certain elliptic curves with no first descents, Amer. J. Math. 96 (1974), 104–126."
+    relationship: "uses"
+    note: "Integrality and parity estimates for the central value (docs/twist-central-value.md, §5.3); these are not independently checked in the project."
+  - citation: "B. J. Birch and H. P. F. Swinnerton-Dyer, Notes on elliptic curves II, J. reine angew. Math. 218 (1965), 79–108."
+    relationship: "background"
+    note: "Eisenstein–Kronecker method for L(E, 1), cited in docs/twist-central-value.md (§§3–4)."
+  - citation: "Genocchi (1855); Nagell (1929)."
+    relationship: "background"
+    note: "Classical fact that p is not a congruent number for these primes (docs/roadmap.md); finiteness of E_p(ℚ) is reproved here by descent."
+  - citation: "J. Evink, J. Top, J. Top, A remark on prime (non)congruent numbers, arXiv:2105.01450."
+    url: "https://arxiv.org/abs/2105.01450"
+    relationship: "background"
+    note: "Cited in docs/roadmap.md for the 2-Selmer rank of E_p; not used in the proof."
+
+related_formalizations:
+  - name: "tristan-mrtn/weak-bsd-32a"
+    url: "https://github.com/tristan-mrtn/weak-bsd-32a"
+    relationship: "adapts"
+    note: "Original development; this repository is a port of its main branch at commit d3a7e96, with module headers, Challenge, Solution and comparator files added."
+  - name: "EulersMules/congruent-numbers"
+    url: "https://github.com/EulersMules/congruent-numbers"
+    relationship: "independent"
+    note: "Proves rank 0 for p ≡ 3 mod 8 by descent, no L-function."
+
+# status counts refer to the proof sources (WeakBSD32a/ and Solution.lean).
+# Challenge.lean declares WeakBSD32a.weak_bsd_32a with sorry, by design.
+status:
+  scope: "Proves WeakBSD32a.weak_bsd_32a: for infinitely many primes p ≡ 3 (mod 8), E_p : y² = x³ − p²x has an entire L-function agreeing with Mathlib's WeierstrassCurve.LSeries on Re s > 3/2, L(E_p, 1) ≠ 0, and E_p(ℚ) is finite."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "Claude (Anthropic), Claude Code: orchestrator agent"
+      role: "planning, review, verification"
+    - method: "Claude (Anthropic), Claude Code: sub-agents"
+      role: "paper proofs, numerical checks, Lean proofs, documentation"
+
+fidelity: "The Challenge uses only Mathlib definitions. The L-function condition is phrased via any entire continuation of Mathlib's LSeries, which is unique, since two entire functions agreeing on Re s > 3/2 are equal."
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "No human expert has reviewed the mathematical argument yet."
+
+alignment:
+  namespace: "WeakBSD32a"
+  statements:
+    - name: "WeakBSD32a.weak_bsd_32a"
+      module: "Solution"
+      status: "proved"
