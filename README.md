@@ -32,16 +32,15 @@ statement of [`Verify.lean`](Verify.lean). It is proved in [`Solution.lean`](Sol
 
 ```lean
 theorem WeakBSD32a.weak_bsd_32a :
-    {p : ℕ | p.Prime ∧
+    {p : ℕ | p.Prime ∧ p % 8 = 3 ∧
       ((∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re →
           L s = (⟨0, 0, 0, -(p : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).LSeries s) ∧
         (∀ L : ℂ → ℂ, (Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re →
           L s = (⟨0, 0, 0, -(p : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).LSeries s) → L 1 ≠ 0) ∧
-        Finite (⟨0, 0, 0, -(p : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).toAffine.Point)}.Infinite :=
-  InfiniteFamily.infinite_setOf_weakBSDRankZero
+        Finite (⟨0, 0, 0, -(p : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).toAffine.Point)}.Infinite
 ```
 
-* The set is the set of primes `p` for which three things hold. The first conjunct says that there
+* The set is the set of primes `p ≡ 3 (mod 8)` for which three things hold. The first conjunct says that there
   is an entire function `L` equal to Mathlib's `WeierstrassCurve.LSeries` on `Re s > 3/2`. The second
   says that every such `L` satisfies `L(1) ≠ 0`. Two entire functions that agree on `Re s > 3/2` are
   equal, so the choice of `L` does not matter and `L(E_p, 1)` is well defined.
@@ -114,7 +113,7 @@ The results used here are classical, and this project does not claim novelty for
 |---|---|
 | [`Verify.lean`](Verify.lean) | Finished theorems and the frozen main statement. CI fails if one of them uses `sorry` or an axiom other than `propext`, `Classical.choice` or `Quot.sound`. |
 | [`Challenge.lean`](Challenge.lean) | The statement `WeakBSD32a.weak_bsd_32a`, declared with `sorry`. |
-| [`Solution.lean`](Solution.lean) | The proof of `WeakBSD32a.weak_bsd_32a`, from `InfiniteFamily.infinite_setOf_weakBSDRankZero`. |
+| [`Solution.lean`](Solution.lean) | The proof of `WeakBSD32a.weak_bsd_32a`, from `InfiniteFamily.weakBSDRankZero` and Dirichlet's theorem. |
 | [`comparator.json`](comparator.json) | Comparator configuration. |
 | [`formalization.yaml`](formalization.yaml) | Metadata: sources, related formalizations, status, automation and review. |
 | [`LICENSE`](LICENSE) | Apache-2.0. |
