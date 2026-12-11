@@ -1,9 +1,11 @@
 version: v0.4
 project:
   name: weak-bsd-32a
-  description: 'Weak Birch–Swinnerton-Dyer for y² = x³ − p²x with p ≡ 3 (mod 8), in Lean 4 and Mathlib:
-    for infinitely many primes p, the curve E_p has an entire L-function agreeing with Mathlib''s LSeries
-    on Re s > 3/2, L(E_p, 1) ≠ 0, and E_p(ℚ) is finite.'
+  description: 'Weak Birch–Swinnerton-Dyer for the curves E_p : y² = x³ − p²x, in Lean 4 and Mathlib:
+    the set of primes p such that E_p has an entire L-function agreeing with Mathlib''s LSeries on
+    Re s > 3/2, L(E_p, 1) ≠ 0, and E_p(ℚ) is finite, is infinite. The compared statement does not
+    mention a congruence condition; the proof shows that every prime p ≡ 3 (mod 8) has the three
+    properties and uses this class as the infinite family.'
   authors:
   - name: Tristan Martin
     github: tristan-mrtn
@@ -58,9 +60,12 @@ related_formalizations:
   relationship: independent
   note: Lean 4 proof that E_p(ℚ) has rank 0 for p ≡ 3 (mod 8), by descent, with no L-function.
 status:
-  scope: 'Proves WeakBSD32a.weak_bsd_32a: for infinitely many primes p ≡ 3 (mod 8), E_p : y² = x³ − p²x
-    has an entire L-function agreeing with Mathlib''s WeierstrassCurve.LSeries on Re s > 3/2, L(E_p, 1)
-    ≠ 0, and E_p(ℚ) is finite.'
+  scope: 'Proves WeakBSD32a.weak_bsd_32a: the set of primes p such that E_p : y² = x³ − p²x has an
+    entire L-function agreeing with Mathlib''s WeierstrassCurve.LSeries on Re s > 3/2, L(E_p, 1) ≠ 0
+    for every such function, and E_p(ℚ) is finite, is infinite. The type of the compared declaration
+    contains no congruence condition. The proof establishes the three properties for every prime
+    p ≡ 3 (mod 8) (WeakBSD32a.weakBSDRankZero) and uses that class, which is infinite by Dirichlet''s
+    theorem, as the family.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
