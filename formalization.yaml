@@ -33,6 +33,22 @@ sources:
     Kronecker's limit formula) and the 2-adic estimate by its own argument; only v(A) > 0 at one prime
     above 2 is used.
   author_endorsement: not-contacted
+- title: L'analyse indéterminée de degré supérieur
+  authors:
+  - T. Nagell
+  id: http://www.numdam.org/item/MSM_1929__39__1_0/
+  type: book
+  location: Mémorial des sciences mathématiques 39, Gauthier-Villars, Paris (1929), pp. 16–17
+  relationship: independently-proves
+  note: Classical source for the finiteness of E_p(ℚ) for primes p ≡ 3 (mod 8), equivalently that such
+    p is not a congruent number. The result goes back to A. Genocchi, Note analitiche sopra tre scritti,
+    Annali di Scienze Matematiche e Fisiche 6 (1855), 273–317 (pp. 314–315); Nagell's account is cited
+    here because it is the most stable available reference (digitized on Numdam). The formalization
+    proves the same statement (every rational point of E_p has y = 0, so E_p(ℚ) = {O, (0,0), (±p,0)})
+    by its own descent via the 2-isogeny E_p → E'_p (Y² = X³ + 4p²X), written as a Fermat-style
+    infinite descent on the denominator of the x-coordinate (docs/descent.md, WeakBSD32a/Descent.lean).
+    It was not transcribed from Nagell or Genocchi, and the two arguments have not been compared line by
+    line; it uses neither the Mordell–Weil theorem nor heights.
 - title: Notes on elliptic curves II
   authors:
   - B. J. Birch

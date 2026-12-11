@@ -242,6 +242,10 @@ formula, uniformisation or reduction of the curve.
 
 * M. J. Razar, *The non-vanishing of L(1) for certain elliptic curves with no first descents*,
   Amer. J. Math. 96 (1974), 104–126.
+* A. Genocchi, *Note analitiche sopra tre scritti*, Annali di Scienze Matematiche e Fisiche 6 (1855),
+  273–317 (pp. 314–315).
+* T. Nagell, *L'analyse indéterminée de degré supérieur*, Mémorial des sciences mathématiques 39,
+  Gauthier-Villars (1929), pp. 16–17. http://www.numdam.org/item/MSM_1929__39__1_0/
 * B. J. Birch and H. P. F. Swinnerton-Dyer, *Notes on elliptic curves II*, J. reine angew. Math. 218
   (1965), 79–108.
 * J. Coates and A. Wiles, On the conjecture of Birch and Swinnerton-Dyer, Invent. Math. 39 (1977),
